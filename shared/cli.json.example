@@ -1,0 +1,13 @@
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "session": {
+    "permissions": "prompt"
+  },
+  "theme": {
+    "name": "cursor",
+    "mode": "dark"
+  },
+  "plugins": [
+    "~/.config/opencode/extensions/opencode-pond"
+  ]
+}

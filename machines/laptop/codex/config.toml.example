@@ -1,0 +1,140 @@
+# Codex CLI configuration — scrubbed template.
+# Copy to ~/.codex/config.toml and replace every <YOUR_...> placeholder.
+# Credentials live in ~/.codex/auth.json and are never part of this repo.
+# Project trust blocks are intentionally omitted: they contain private paths.
+
+model = "<YOUR_MODEL>"
+model_reasoning_effort = "<YOUR_REASONING_EFFORT>"
+service_tier = "default"
+
+# --- Desktop app appearance (optional; safe to delete) ---
+[desktop]
+followUpQueueMode = "steer"
+avatar-overlay-pet-visible = false
+conversationDetailMode = "STEPS_COMMANDS"
+appearanceDarkCodeThemeId = "vercel"
+
+[desktop.appearanceDarkChromeTheme]
+accent = "#006efe"
+accentSource = "custom"
+contrast = 50
+ink = "#ededed"
+opaqueWindows = true
+surface = "#000000"
+
+[desktop.appearanceDarkChromeTheme.fonts]
+code = "\"Geist Mono\", ui-monospace, \"SFMono-Regular\""
+ui = "Geist, Inter"
+
+[desktop.appearanceDarkChromeTheme.semanticColors]
+diffAdded = "#00AD3A"
+diffRemoved = "#F13342"
+skill = "#9540D5"
+
+# --- Plugin marketplaces (paths are per-machine) ---
+[marketplaces.openai-bundled]
+source_type = "local"
+source = "<HOME>/.codex/.tmp/bundled-marketplaces/openai-bundled"
+
+[marketplaces.openai-primary-runtime]
+source_type = "local"
+source = "<HOME>/.cache/codex-runtimes/codex-primary-runtime/plugins/openai-primary-runtime"
+
+# --- Codex desktop plugins ---
+[plugins."codex-app-tools@openai-bundled"]
+enabled = true
+
+[plugins."browser@openai-bundled"]
+enabled = true
+
+[plugins."unified-computer-use@openai-bundled"]
+enabled = true
+
+[plugins."visualize@openai-bundled"]
+enabled = true
+
+[plugins."documents@openai-primary-runtime"]
+enabled = true
+
+[plugins."pdf@openai-primary-runtime"]
+enabled = true
+
+[plugins."spreadsheets@openai-primary-runtime"]
+enabled = true
+
+[plugins."presentations@openai-primary-runtime"]
+enabled = true
+
+[plugins."template-creator@openai-primary-runtime"]
+enabled = true
+
+# --- MCP servers ---
+# Commands are kept; fill env values for your machine.
+# See docs/MCP-SERVERS.md for authentication steps.
+
+[mcp_servers.node_repl]
+command = "/usr/lib/chatgpt/resources/cua_node/bin/node_repl"
+args = []
+env_vars = ["BROWSER_USE_ACCESS_EXECUTOR_ID", "BROWSER_USE_ACCESS_PIPE_PATH", "BROWSER_USE_ACCESS_VERIFYING_IDENTITY", "CODEX_APP_RUNTIME_CLI_PATH"]
+startup_timeout_sec = 120
+
+[mcp_servers.node_repl.env]
+# Replace every <YOUR_VALUE>; never commit real values.
+NODE_REPL_NATIVE_PIPE_CONNECT_TIMEOUT_MS = "<YOUR_VALUE>"
+NODE_REPL_NODE_MODULE_DIRS = "<YOUR_VALUE>"
+NODE_REPL_NODE_PATH = "<YOUR_VALUE>"
+NODE_REPL_TRUSTED_CODE_PATHS = "<YOUR_VALUE>"
+CODEX_HOME = "<YOUR_VALUE>"
+BROWSER_USE_AVAILABLE_BACKENDS = "<YOUR_VALUE>"
+BROWSER_USE_TINYSKY_ENABLED = "<YOUR_VALUE>"
+NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = "<YOUR_VALUE>"
+NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = "<YOUR_VALUE>"
+BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "<YOUR_VALUE>"
+BROWSER_USE_CODEX_APP_VERSION = "<YOUR_VALUE>"
+NODE_REPL_TRUSTED_SERVICES = "<YOUR_VALUE>"
+CODEX_CLI_PATH = "<YOUR_VALUE>"
+NODE_REPL_LAZY_TRUSTED_WORKER = "<YOUR_VALUE>"
+
+[mcp_servers.figma]
+url = "https://mcp.figma.com/mcp"
+
+[mcp_servers.open-design]
+command = "<HOME>/.local/node24/bin/node"
+args = ["<HOME>/open-design/apps/daemon/dist/cli.js", "mcp", "--daemon-url", "http://127.0.0.1:7456"]
+
+[mcp_servers.rea]
+command = "npx"
+args = ["rea-agents@6.4.0", "mcp"]
+
+[mcp_servers.designcraft]
+command = "/usr/bin/designcraft-cli"
+args = ["mcp", "--automation-read-root", "<YOUR_WORKSPACE_DIR>", "--automation-write-root", "<YOUR_WORKSPACE_DIR>"]
+
+[mcp_servers.effectcraft]
+command = "/usr/bin/effectcraft-cli"
+args = ["mcp", "--automation-read-root", "<YOUR_WORKSPACE_DIR>", "--automation-write-root", "<YOUR_WORKSPACE_DIR>"]
+
+[mcp_servers.photocraft]
+command = "/usr/bin/photocraft-cli"
+args = ["mcp", "--automation-read-root", "<YOUR_WORKSPACE_DIR>", "--automation-write-root", "<YOUR_WORKSPACE_DIR>"]
+
+[mcp_servers.filmcraft]
+command = "/usr/bin/filmcraft-cli"
+args = ["mcp"]
+
+[mcp_servers.figcraft]
+command = "/usr/bin/figcraft-cli"
+args = ["mcp", "--automation-read-root", "<YOUR_WORKSPACE_DIR>", "--automation-write-root", "<YOUR_WORKSPACE_DIR>"]
+
+[mcp_servers.codex-opencode-executor]
+command = "<HOME>/.local/bin/codex-opencode-executor"
+startup_timeout_sec = 20
+tool_timeout_sec = 900
+
+[mcp_servers.codex-opencode-executor.env]
+# Replace every <YOUR_VALUE>; never commit real values.
+CODEX_OPENCODE_EXECUTOR_DEFAULT_AGENT = "<YOUR_VALUE>"
+CODEX_OPENCODE_EXECUTOR_DEFAULT_MODEL = "<YOUR_VALUE>"
+CODEX_OPENCODE_EXECUTOR_ISOLATION_MODE = "<YOUR_VALUE>"
+CODEX_OPENCODE_EXECUTOR_PERMISSION_MODE = "<YOUR_VALUE>"
+OPENCODE_MODE = "<YOUR_VALUE>"

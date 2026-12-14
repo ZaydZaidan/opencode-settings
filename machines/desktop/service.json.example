@@ -1,0 +1,9 @@
+{
+  "remoteAccepted": false,
+  "hostname": "<YOUR_HOSTNAME>",
+  "password": "",
+  "env": {},
+  "remote": {
+    "route": "<YOUR_ROUTE>"
+  }
+}

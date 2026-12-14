@@ -1,0 +1,5 @@
+service.json
+auth.json
+.env
+.env.*
+!.env.example
